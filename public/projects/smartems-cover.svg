@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="SmartEMS route optimisation diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F1E7"/>
+      <stop offset="1" stop-color="#E7EFE8"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0v44" fill="none" stroke="#5F7F6B" stroke-width="1" opacity=".10"/>
+    </pattern>
+    <filter id="sh" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#2D4034" flood-opacity=".15"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <text x="72" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4" fill="#5F7F6B">REAL MAP · REAL ROUTES</text>
+  <text x="72" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="800" fill="#1E2621">Emergency dispatch, re-routed live</text>
+  <rect x="72" y="184" width="128" height="6" rx="3" fill="#B86073"/>
+
+  <g opacity=".55" stroke="#5F7F6B" stroke-width="7" stroke-linecap="round">
+    <path d="M80 350L330 300L560 360L760 300L1120 340"/>
+    <path d="M120 570L300 500L520 560L760 500L1110 540"/>
+    <path d="M240 230L290 440L250 680"/>
+    <path d="M620 220L580 420L640 690"/>
+    <path d="M930 230L900 430L960 680"/>
+  </g>
+  <g opacity=".35" stroke="#B86073" stroke-width="3" stroke-linecap="round">
+    <path d="M400 250L430 390L390 560"/>
+    <path d="M1030 250L990 400L1040 600"/>
+  </g>
+
+  <path d="M300 560C380 520 380 430 470 420S610 460 650 380 720 280 840 290" fill="none" stroke="#B86073" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20"/>
+  <circle cx="300" cy="560" r="20" fill="#B86073" stroke="#FFFFFF" stroke-width="8"/>
+  <circle cx="840" cy="290" r="20" fill="#5F7F6B" stroke="#FFFFFF" stroke-width="8"/>
+
+  <g filter="url(#sh)">
+    <rect x="256" y="606" width="238" height="90" rx="16" fill="#FFFFFF" stroke="#D8E3D9" stroke-width="2"/>
+    <text x="280" y="640" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#B86073">PRIORITY 1</text>
+    <text x="280" y="671" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1E2621">Ambulance dispatched</text>
+
+    <rect x="748" y="606" width="300" height="90" rx="16" fill="#1E2621"/>
+    <text x="772" y="640" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#B8CFBE">A* ROUTING</text>
+    <text x="772" y="671" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Re-routed around blockage</text>
+  </g>
+
+  <g transform="translate(900 205)" filter="url(#sh)">
+    <rect width="150" height="112" rx="18" fill="#FFFFFF" stroke="#D8E3D9" stroke-width="2"/>
+    <rect x="63" y="24" width="24" height="64" rx="5" fill="#B86073"/>
+    <rect x="43" y="44" width="64" height="24" rx="5" fill="#B86073"/>
+  </g>
+  <text x="72" y="714" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6C7C70">Python · OSMnx · NetworkX A* · Streamlit · Folium · Pandas</text>
+</svg>

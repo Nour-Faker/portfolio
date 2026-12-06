@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="StyleAI wardrobe and styling interface illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF4EC"/>
+      <stop offset="1" stop-color="#F2E3E7"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#5C3B2E" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+
+  <text x="72" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4" fill="#B86073">YOUR WARDROBE · YOUR WEATHER</text>
+  <text x="72" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="800" fill="#211C18">An AI stylist that knows what you own</text>
+  <rect x="72" y="184" width="128" height="6" rx="3" fill="#7C9A83"/>
+
+  <g filter="url(#sh)">
+    <rect x="72" y="250" width="300" height="360" rx="22" fill="#FFFFFF" stroke="#E8D6C4" stroke-width="2"/>
+    <rect x="96" y="274" width="252" height="190" rx="14" fill="#F3E3E6"/>
+    <path d="M176 370c0-26 20-44 46-44s46 18 46 44l-16 58h-60z" fill="#B86073" opacity=".85"/>
+    <path d="M172 370l-24 34 22 14 18-24M272 370l24 34-22 14-18-24" fill="none" stroke="#B86073" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+    <text x="96" y="504" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#B86073">FASHIONCLIP</text>
+    <text x="96" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#211C18">Linen shirt · rose</text>
+    <text x="96" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8B7F72">auto-tagged: summer, casual</text>
+    <rect x="96" y="588" width="76" height="8" rx="4" fill="#B86073"/>
+
+    <rect x="400" y="250" width="300" height="360" rx="22" fill="#FFFFFF" stroke="#E8D6C4" stroke-width="2"/>
+    <rect x="424" y="274" width="252" height="190" rx="14" fill="#E7EFE8"/>
+    <path d="M500 330h100l24 112H476z" fill="#5F7F6B" opacity=".85"/>
+    <path d="M520 330c0-20 14-34 30-34s30 14 30 34" fill="none" stroke="#5F7F6B" stroke-width="10" opacity=".85"/>
+    <text x="424" y="504" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#5F7F6B">VECTOR SEARCH</text>
+    <text x="424" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#211C18">Wide-leg trousers</text>
+    <text x="424" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#8B7F72">matched to 3 outfits</text>
+    <rect x="424" y="588" width="76" height="8" rx="4" fill="#5F7F6B"/>
+
+    <rect x="728" y="250" width="400" height="360" rx="22" fill="#211C18"/>
+    <circle cx="790" cy="314" r="26" fill="#B86073"/>
+    <path d="M778 314h24M790 302v24" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <text x="830" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#E8C6CE">STYLIST</text>
+    <text x="830" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#CFC2B5">Claude Haiku</text>
+    <rect x="756" y="380" width="330" height="96" rx="16" fill="#332D28"/>
+    <text x="780" y="416" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF">“Try the linen shirt with the</text>
+    <text x="780" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#FFFFFF">green trousers — 24°C today.”</text>
+    <rect x="756" y="500" width="330" height="72" rx="16" fill="#B86073"/>
+    <text x="780" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#F7DDE2">WEATHER-AWARE</text>
+    <text x="780" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#FFFFFF">Open-Meteo · local time</text>
+  </g>
+
+  <text x="72" y="714" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#8B7F72">FastAPI · FashionCLIP · Qdrant · Claude · Next.js · Tailwind</text>
+</svg>
