@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://nour-faker.github.io/portfolio/sitemap.xml
