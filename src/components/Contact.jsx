@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { profile } from "../data/portfolio";
 import { asset } from "../lib/asset";
 import {
@@ -11,7 +11,7 @@ import {
   ArrowRight,
 } from "./Icons";
 
-const emptyForm = { name: "", email: "", subject: "", message: "" };
+const emptyForm = { name: "", email: "", subject: "", message: "", _gotcha: "" };
 
 const contactLinks = [
   {
@@ -56,6 +56,7 @@ export default function Contact() {
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
+  const [sending, setSending] = useState(false);
 
   const update = (event) => {
     const { name, value } = event.target;
@@ -64,7 +65,7 @@ export default function Contact() {
     setStatus(null);
   };
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
     const nextErrors = validate(form);
     setErrors(nextErrors);
@@ -74,20 +75,65 @@ export default function Contact() {
       return;
     }
 
-    const subject = encodeURIComponent(
-      form.subject.trim() || `Portfolio enquiry from ${form.name.trim()}`,
-    );
-    const body = encodeURIComponent(
-      `Hi Nour,\n\n${form.message.trim()}\n\n— ${form.name.trim()}\n${form.email.trim()}`,
-    );
+    // Honeypot: silently pretend success for bots.
+    if (form._gotcha) {
+      setStatus({ type: "success", text: "Message sent. Thanks for reaching out." });
+      setForm(emptyForm);
+      return;
+    }
 
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setStatus({
-      type: "success",
-      text: "Your email app should open with the message ready to send. If it does not, email me directly at " +
-        profile.email +
-        ".",
-    });
+    if (!profile.formEndpoint) {
+      const subject = encodeURIComponent(
+        form.subject.trim() || `Portfolio enquiry from ${form.name.trim()}`,
+      );
+      const body = encodeURIComponent(
+        `Hi Nour,\n\n${form.message.trim()}\n\n— ${form.name.trim()}\n${form.email.trim()}`,
+      );
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    setSending(true);
+    setStatus(null);
+    try {
+      const response = await fetch(profile.formEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.subject.trim() || `Portfolio message from ${form.name.trim()}`,
+          message: form.message.trim(),
+          _subject: form.subject.trim() || `Portfolio message from ${form.name.trim()}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === "false" || data.success === false) {
+        throw new Error(data.message || "Request failed");
+      }
+
+      setStatus({
+        type: "success",
+        text: "Message sent. I’ll get back to you as soon as I can.",
+      });
+      setForm(emptyForm);
+    } catch (error) {
+      setStatus({
+        type: "error",
+        text:
+          "The message could not be sent right now. You can email me directly at " +
+          profile.email +
+          ".",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -142,11 +188,21 @@ export default function Contact() {
         <div className="form-card">
           <h3 className="form-card__title">Send a message</h3>
           <p className="form-card__note">
-            This form opens your email app with the message prepared. Nothing is stored on this
-            site.
+            This form sends your message directly. I’ll receive it by email and reply to the
+            address you provide.
           </p>
 
           <form className="form" onSubmit={submit} noValidate>
+            <input
+              type="text"
+              name="_gotcha"
+              value={form._gotcha}
+              onChange={update}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0 }}
+            />
             <div className="form__row">
               <div className={`field ${errors.name ? "field--error" : ""}`}>
                 <label htmlFor="contact-name">Your name</label>
@@ -219,8 +275,8 @@ export default function Contact() {
               )}
             </div>
 
-            <button className="btn btn--primary form__submit" type="submit">
-              Open email draft
+            <button className="btn btn--primary form__submit" type="submit" disabled={sending}>
+              {sending ? "Sending..." : "Send message"}
               <ArrowRight />
             </button>
 
