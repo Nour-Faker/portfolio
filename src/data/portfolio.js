@@ -11,12 +11,12 @@ export const profile = {
   github: "https://github.com/Nour-Faker",
   linkedin: "https://www.linkedin.com/in/nour-faker-82b691386",
   cv: "/cv/Nour_Faker_CV_2026.pdf",
-  publicRepos: 13,
+  publicRepos: 12,
   availability: "Open to AI & software engineering internships",
   summary:
-    "I build AI systems end to end — from LLM agents and RAG pipelines to FastAPI backends and React interfaces. Computer engineering student at ENICarthage, most recently an AI engineering intern at Smartovate.",
+    "I build AI systems end to end, from LLM agents and RAG pipelines to FastAPI backends and React interfaces. I'm a computer engineering student at ENICarthage, and most recently I built and deployed an LLM-powered PR review agent during my AI engineering internship at Smartovate.",
   shortBio:
-    "I like the part where an idea becomes a working system: the data model, the API, the interface, the tests, and the explanation of why it works.",
+    "I like the part where an idea becomes a working system: the data model, the API, the interface, the tests, and the explanation of why it works. My favorite projects are the ones where the AI is useful because the engineering around it is solid.",
 };
 
 export const stats = [
@@ -42,7 +42,7 @@ export const education = [
     school: "École Nationale des Ingénieurs de Carthage",
     short: "ENICarthage",
     degree: "Engineering degree in Computer Science",
-    detail: "AI specialization · 2025 — present",
+    detail: "AI specialization · 2024 – present",
     place: "Carthage, Tunisia",
   },
   {
@@ -71,7 +71,7 @@ export const languages = [
 export const principles = [
   {
     title: "Understand the layer below",
-    text: "I build RAG without hiding the retrieval behind a framework, so I can explain every chunk, embedding and score.",
+    text: "I build RAG without hiding the retrieval behind a framework, so I can explain every chunk, embedding, and score. Debugging retrieval failures taught me more than any tutorial.",
   },
   {
     title: "Make it observable",
@@ -79,7 +79,7 @@ export const principles = [
   },
   {
     title: "Ship the whole path",
-    text: "A model is not a product. I connect the API, the database, the interface and the deployment.",
+    text: "A model is not a product. I connect the API, the database, the interface, and the deployment so the idea survives contact with real users.",
   },
 ];
 

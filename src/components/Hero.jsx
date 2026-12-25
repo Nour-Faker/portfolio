@@ -193,6 +193,12 @@ export default function Hero() {
                 <span className="code-punc">,</span>
               </div>
               <div className="code-line">
+                <span className="code-key">currently</span>
+                <span className="code-punc">: </span>
+                <span className="code-str">&quot;building with LLMs&quot;</span>
+                <span className="code-punc">,</span>
+              </div>
+              <div className="code-line">
                 <span className="code-key">open_to</span>
                 <span className="code-punc">: </span>
                 <span className="code-str">&quot;internships&quot;</span>
