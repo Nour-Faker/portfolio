@@ -15,10 +15,11 @@ export const profile = {
   availability: "Open to AI & software engineering internships",
   // Contact form endpoint (FormSubmit AJAX). First submission requires one email confirmation.
   formEndpoint: "https://formsubmit.co/ajax/nour.faker@enicar.ucar.tn",
-  // Visitor analytics (optional): create a free site at https://www.goatcounter.com
-  // then set the code here (example: "nour-faker"). Dashboard: https://<code>.goatcounter.com
+  // Visitor analytics (GoatCounter, free, no cookies).
+  // 1) Sign up at https://www.goatcounter.com/signup and use code: nour-faker
+  // 2) Then you can see visitors here: https://nour-faker.goatcounter.com
   analytics: {
-    goatcounter: "",
+    goatcounter: "nour-faker",
   },
   summary:
     "I build AI systems end to end, from LLM agents and RAG pipelines to FastAPI backends and React interfaces. I'm a computer engineering student at ENICarthage, and most recently I built and deployed an LLM-powered PR review agent during my AI engineering internship at Smartovate.",
